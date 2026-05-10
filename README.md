@@ -8,6 +8,7 @@ A collection of reusable AI skills, agents, and prompts for master's-level cours
 | **Medical Biostatistics** | Test selection, sample size calculation, regression modeling, output interpretation |
 | **Human Genetics** | Pedigree analysis, Hardy-Weinberg equilibrium, population genetics |
 | **Molecular Genetics** | Primer design, sequence analysis, gene expression analysis |
+| **General Academic** | Scientific PowerPoint slide generator |
 
 ## Why Use This?
 
@@ -62,6 +63,7 @@ See [docs/llm-compatibility.md](docs/llm-compatibility.md) for copy-paste system
 | `/molgen-primer-design` | Design PCR primers with validation |
 | `/molgen-sequence-analysis` | BLAST, alignment, ORF finding guidance |
 | `/molgen-gene-expression` | Analyze differential gene expression data |
+| `/slide-generator` | Generate professional scientific PowerPoint slides |
 
 ## Available Agents
 
@@ -83,7 +85,8 @@ pub-health-biotech-skills/
 │   ├── epi-*/           # Epidemiology skills
 │   ├── biostat-*/       # Biostatistics skills
 │   ├── genetics-*/      # Human genetics skills
-│   └── molgen-*/        # Molecular genetics skills
+│   ├── molgen-*/        # Molecular genetics skills
+│   └── slide-generator/ # Scientific slide generator (with Python script)
 ├── agents/              # Expert persona agents
 ├── prompts/             # One-shot task templates
 └── docs/                # Installation and compatibility guides

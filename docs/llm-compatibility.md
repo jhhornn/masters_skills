@@ -6,65 +6,124 @@ This project is built for VS Code / GitHub Copilot's skill system, but the domai
 
 ## Platform-Specific Instructions
 
-### ChatGPT (OpenAI)
+---
 
-**Method**: Copy skill content into Custom Instructions or start-of-conversation system prompt.
+### Claude.ai (Anthropic) — Projects ✅ Full Support
 
-1. Open the SKILL.md file for the domain you need
-2. Open the relevant reference files in `references/`
-3. Combine them into a single block
-4. Paste into ChatGPT's **Custom Instructions** (Settings → Personalization → Custom Instructions)
-5. Or paste at the start of a new conversation
+Claude Projects is the **best web-platform option** — it supports uploading files as persistent knowledge that loads across all conversations in the project.
 
-**Example** — Biostatistics Test Selector:
-1. Copy the body of `skills/biostat-test-selector/SKILL.md` (below the `---` frontmatter)
-2. Copy the contents of `skills/biostat-test-selector/references/decision-tree.md`
-3. Copy the contents of `skills/biostat-test-selector/references/assumptions.md`
-4. Paste all three into Custom Instructions
+#### Setup (one-time per domain):
+1. Go to **claude.ai** → Click **Projects** (left sidebar)
+2. Click **Create Project** → Name it (e.g., "Biostatistics Assistant")
+3. Click **Add Content** → **Upload files**
+4. Upload the **SKILL.md** and all files from **references/** for your chosen skill
+5. In the **Project Instructions** box, paste:
+   ```
+   Follow the instructions in SKILL.md. Use the reference files for domain knowledge.
+   When asked a question in this domain, follow the Procedure section step by step.
+   ```
+6. Every conversation in this project now has the skill loaded automatically
 
-**Token budget**: ChatGPT Custom Instructions have a character limit (~1,500 words). For larger skills, paste only the SKILL.md body into Custom Instructions and paste reference files into the conversation when needed.
+#### Recommended project structure:
+| Project Name | Files to Upload |
+|---|---|
+| Epidemiology | `epi-study-design/SKILL.md`, `study-types.md`, `bias-checklist.md`, `epi-measures/SKILL.md`, `formulas.md` |
+| Biostatistics | `biostat-test-selector/SKILL.md`, `decision-tree.md`, `assumptions.md`, `biostat-interpret-output/SKILL.md`, `output-patterns.md` |
+| Human Genetics | `genetics-pedigree/SKILL.md`, `inheritance-patterns.md`, `genetics-hardy-weinberg/SKILL.md`, `hwe-formulas.md` |
+| Molecular Genetics | `molgen-primer-design/SKILL.md`, `design-rules.md`, `molgen-sequence-analysis/SKILL.md`, `tools-guide.md` |
+| Slide Generator | `slide-generator/SKILL.md`, `slide-design-rules.md`, `scientific-conventions.md`, `generate_slides.py` |
+
+#### Tips:
+- You can combine multiple skills in one project (e.g., all epi + biostat for a methods course)
+- Claude reads the uploaded files on-demand, so large reference files don't waste tokens unless relevant
+- You can also upload the **agent .md files** as project instructions for the expert persona behavior
 
 ---
 
-### Claude (Anthropic — web interface)
+### ChatGPT (OpenAI) — Custom GPTs & Custom Instructions
 
-**Method**: Use Projects with custom instructions, or paste into conversation.
+ChatGPT offers two methods. As of 2026, ChatGPT supports **Custom GPTs** which are the closest equivalent to skills.
 
-1. Create a new **Project** in Claude
-2. Add skill and reference files as **Project Knowledge**
-3. Set the SKILL.md body as the **Project Instructions**
+#### Method 1: Custom GPTs (Best — persistent, shareable)
+1. Go to **chatgpt.com** → Click your profile → **My GPTs** → **Create a GPT**
+2. In the **Configure** tab:
+   - **Name**: e.g., "Biostatistics Test Selector"
+   - **Description**: Copy the `description` from SKILL.md frontmatter
+   - **Instructions**: Copy the full body of SKILL.md (everything below the `---` frontmatter)
+3. Under **Knowledge** → Click **Upload files**
+   - Upload all files from the `references/` folder
+4. Save → Now you can use this GPT anytime from your GPT list
 
-Or simply paste the skill content at the start of a conversation.
+#### Method 2: Custom Instructions (Simpler, limited)
+1. Go to **Settings** → **Personalization** → **Custom Instructions**
+2. Paste the SKILL.md body into the "How would you like ChatGPT to respond?" box
+3. **Limitation**: ~1,500 word limit. For larger skills, paste only the SKILL.md body here and paste reference files into individual conversations when needed
+
+#### Method 3: Start-of-conversation paste
+- Simply paste the SKILL.md content at the start of any conversation
+- Add: "Use the above as your instructions for this conversation."
+- Paste reference files as needed during the conversation
 
 ---
 
-### Google Gemini
+### Google Gemini — Gems
 
-**Method**: Paste into Gems or conversation.
+1. Go to **gemini.google.com** → Click **Gem manager** (or "Create a Gem")
+2. **Name** your Gem (e.g., "Epi Measures Calculator")
+3. In the **Instructions** box, paste the SKILL.md body + reference file contents
+4. Save → Use the Gem from the Gem picker in any conversation
 
-1. Create a new **Gem** 
-2. Paste the SKILL.md body + reference content as the Gem instructions
-3. Use the Gem for that domain
+**Limitation**: Gems don't support file uploads as persistent knowledge (as of mid-2026). You must paste all content into the instructions box directly. Combine SKILL.md + reference files into one block.
 
 ---
 
-### Local LLMs (Ollama, LM Studio, etc.)
+### Perplexity AI — Collections
 
-**Method**: Use as system prompt.
+1. Create a **Collection** → Add a **System Prompt**
+2. Paste the SKILL.md body as the system prompt
+3. Reference files can be pasted into individual threads
 
-```python
-# Example with Ollama Python client
-system_prompt = open("skills/biostat-test-selector/SKILL.md").read()
-system_prompt += "\n\n" + open("skills/biostat-test-selector/references/decision-tree.md").read()
+---
 
-response = ollama.chat(
-    model="llama3",
-    messages=[
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": "I have 3 groups, continuous outcome, n=30/group. Which test?"}
-    ]
-)
+### Microsoft Copilot (copilot.microsoft.com)
+
+- No persistent custom instructions as of mid-2026
+- **Method**: Paste SKILL.md content at the start of each conversation
+- Works well for one-off use but not for repeated sessions
+
+---
+
+### Local LLMs (Ollama, LM Studio, Open WebUI, etc.)
+
+If you're running local models, these skills work as system prompts:
+
+#### Open WebUI (recommended for local + web-like experience)
+1. Go to **Workspace** → **Modelfiles** → **Create**
+2. Paste SKILL.md + references as the system prompt
+3. Save as a custom model — now available in your model picker
+
+#### Ollama (CLI)
+```bash
+# Create a Modelfile
+cat > biostat.Modelfile << 'EOF'
+FROM llama3
+SYSTEM """
+$(cat skills/biostat-test-selector/SKILL.md)
+
+$(cat skills/biostat-test-selector/references/decision-tree.md)
+
+$(cat skills/biostat-test-selector/references/assumptions.md)
+"""
+EOF
+
+ollama create biostat-helper -f biostat.Modelfile
+ollama run biostat-helper
 ```
+
+#### LM Studio
+1. Open a model → Click the **System Prompt** box
+2. Paste skill + reference content
+3. Save as a preset
 
 ---
 
@@ -183,3 +242,19 @@ For typical coursework, you'll often want to combine related skills:
 | Human Genetics | `genetics-pedigree` + `genetics-hardy-weinberg` |
 | Molecular Genetics | `molgen-primer-design` + `molgen-sequence-analysis` + `molgen-gene-expression` |
 | Methods/Thesis | `epi-study-design` + `biostat-sample-size` + `biostat-regression` |
+| Any presentation | `slide-generator` (works with all domains) |
+
+---
+
+## Platform Support Summary
+
+| Platform | Persistent Skills | File Upload | Agent Personas | Best Method |
+|----------|------------------|-------------|----------------|-------------|
+| **VS Code / Copilot** | ✅ Native | ✅ | ✅ | Clone into `.github/skills/` |
+| **Claude.ai** | ✅ Projects | ✅ Project Knowledge | ✅ Project Instructions | Upload files to Project |
+| **ChatGPT** | ✅ Custom GPTs | ✅ GPT Knowledge | ✅ GPT Instructions | Create a Custom GPT |
+| **Gemini** | ⚠️ Gems (text only) | ❌ | ⚠️ Text instructions | Paste into Gem |
+| **Perplexity** | ⚠️ Collections | ❌ | ⚠️ System prompt | Paste into Collection |
+| **Copilot Web** | ❌ | ❌ | ❌ | Paste per conversation |
+| **Local (Ollama)** | ✅ Modelfiles | ✅ | ✅ | Create custom Modelfile |
+| **Open WebUI** | ✅ Modelfiles | ✅ | ✅ | Create custom model |
