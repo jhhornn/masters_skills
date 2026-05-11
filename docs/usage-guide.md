@@ -112,3 +112,9 @@ into a pET28a vector. What's my strategy?
 1. `/molgen-primer-design` → design/validate primers
 2. `/molgen-sequence-analysis` → analyze sequence data
 3. `@Molecular Biologist` → explain the technique or troubleshoot
+
+### "I need to make a presentation"
+1. `/slide-generator` → give it your topic, notes, and images
+2. It generates a `.pptx` file with proper scientific structure
+3. Review, tweak content, regenerate if needed
+4. Works for conference talks, thesis defenses, journal clubs, seminars
