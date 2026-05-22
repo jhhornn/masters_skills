@@ -1,10 +1,18 @@
 ---
-description: "Critique an epidemiological study for bias, validity, and design quality"
+description: "Critique an epidemiological study or case report for quality, completeness, bias, and validity"
 agent: "agent"
 ---
 
-Critique the following study using a systematic epidemiological framework:
+Critique the following study using the appropriate systematic framework:
 
+## For Case Reports:
+Use the **CARE Case Report Critique** skill (`care-case-report-critique`) to:
+1. Evaluate against all 30 CARE checklist items
+2. Record page, line/paragraph, and supporting statement for each item
+3. Score the report (Present = 1, Partial = 0.5, Absent = 0)
+4. Provide a quality rating and detailed recommendations
+
+## For Epidemiological Studies:
 1. **Identify the study design** (cohort, case-control, cross-sectional, RCT, ecological)
 2. **Evaluate internal validity**:
    - Selection bias: sampling, loss to follow-up, control selection
