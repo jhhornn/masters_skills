@@ -413,6 +413,111 @@ def build_references_slide(prs, references, slide_num, total, colors, sw, sh):
     return slide
 
 
+def build_table_slide(prs, slide_data, slide_num, total, colors, sw, sh):
+    """Content slide with a table."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, colors["background"])
+
+    title = slide_data.get("title", "")
+    table_data = slide_data.get("table", {})
+    headers = table_data.get("headers", [])
+    rows = table_data.get("rows", [])
+    notes = slide_data.get("notes", "")
+    intro_text = slide_data.get("intro_text", "")
+
+    # Title
+    add_textbox(
+        slide, Inches(0.8), Inches(0.4), sw - Inches(1.6), Inches(0.7),
+        title, FONTS["title_size"], colors["title_text"], bold=True,
+    )
+    add_divider_line(slide, Inches(0.8), Inches(1.15), Inches(2.5), colors["accent1"])
+
+    top_offset = Inches(1.4)
+    if intro_text:
+        add_textbox(
+            slide, Inches(0.8), top_offset, sw - Inches(1.6), Inches(0.5),
+            intro_text, Pt(18), colors["body_text"],
+        )
+        top_offset = Inches(2.0)
+
+    # Build table
+    num_rows = len(rows) + 1  # +1 for header
+    num_cols = len(headers)
+    table_width = sw - Inches(1.6)
+    table_height = Inches(0.4) * num_rows
+
+    tbl = slide.shapes.add_table(
+        num_rows, num_cols,
+        Inches(0.8), top_offset, table_width, table_height
+    ).table
+
+    # Style header row
+    for j, hdr in enumerate(headers):
+        cell = tbl.cell(0, j)
+        cell.text = hdr
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = hex_to_rgb(colors["accent1"])
+        for paragraph in cell.text_frame.paragraphs:
+            paragraph.font.size = Pt(16)
+            paragraph.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            paragraph.font.bold = True
+            paragraph.font.name = FONTS["font_family"]
+
+    # Style data rows
+    for i, row in enumerate(rows):
+        for j, val in enumerate(row):
+            cell = tbl.cell(i + 1, j)
+            cell.text = str(val)
+            if i % 2 == 0:
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = RGBColor(0xF2, 0xF2, 0xF2)
+            else:
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            for paragraph in cell.text_frame.paragraphs:
+                paragraph.font.size = Pt(14)
+                paragraph.font.color.rgb = hex_to_rgb(colors["body_text"])
+                paragraph.font.name = FONTS["font_family"]
+
+    add_slide_number(slide, slide_num, total, colors, sw, sh)
+
+    if notes:
+        slide.notes_slide.notes_text_frame.text = notes
+
+    return slide
+
+
+def build_quote_slide(prs, slide_data, slide_num, total, colors, sw, sh):
+    """Slide with a prominent quote/statement."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, colors["background"])
+
+    quote = slide_data.get("quote", "")
+    attribution = slide_data.get("attribution", "")
+    notes = slide_data.get("notes", "")
+
+    # Large centered quote
+    add_textbox(
+        slide, Inches(1.5), Inches(1.8), sw - Inches(3), Inches(3),
+        f'"{quote}"', Pt(28), colors["accent1"],
+        italic=True, alignment=PP_ALIGN.CENTER,
+    )
+
+    if attribution:
+        add_textbox(
+            slide, Inches(1.5), Inches(5.0), sw - Inches(3), Inches(0.5),
+            f"— {attribution}", Pt(18), colors["subtitle_text"],
+            alignment=PP_ALIGN.CENTER,
+        )
+
+    add_slide_number(slide, slide_num, total, colors, sw, sh)
+
+    if notes:
+        slide.notes_slide.notes_text_frame.text = notes
+
+    return slide
+
+
 def build_thankyou_slide(prs, data, colors, sw, sh):
     """Thank you / questions slide."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
@@ -483,6 +588,12 @@ def generate_presentation(data: dict, output_path: str, ratio: str = "16:9"):
         elif stype == "image":
             slide_counter += 1
             build_image_slide(prs, sd, slide_counter, total_numbered, colors, sw, sh)
+        elif stype == "table":
+            slide_counter += 1
+            build_table_slide(prs, sd, slide_counter, total_numbered, colors, sw, sh)
+        elif stype == "quote":
+            slide_counter += 1
+            build_quote_slide(prs, sd, slide_counter, total_numbered, colors, sw, sh)
         elif stype == "references":
             slide_counter += 1
             build_references_slide(prs, sd.get("references", []), slide_counter, total_numbered, colors, sw, sh)
